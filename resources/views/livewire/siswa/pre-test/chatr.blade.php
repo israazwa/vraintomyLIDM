@@ -59,7 +59,7 @@
         <!-- Kolom kanan: Chat antar siswa -->
         <div>
             <h2 class="text-3xl font-bold text-center text-white">
-                Chat Siswa
+                Chat User
             </h2>
             <p class="text-md text-center text-white font-semibold uppercase">{{ $user->sekolah->nama_sekolah ?? '' }}</p>
 

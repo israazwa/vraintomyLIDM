@@ -21,7 +21,7 @@
             </h1>
 
             <!-- Kondisi tampilkan paragraf -->
-            @if($sekolah)
+            @if($sekolah && $sekolah !== 'guest')
                 <p class="leading-relaxed mb-4 text-justify">
                     Posttest ini akan terekam secara otomatis dan hasilnya akan dikirimkan kepada admin sekolah.
                     Setiap peserta hanya diberikan kesempatan <strong class="text-red-500">satu kali</strong> untuk mengerjakan posttest ini.
@@ -29,16 +29,23 @@
                 </p>
                 <p class="leading-relaxed mb-8 text-justify">
                     <span class="text-red-500 blink">Posttest ini hanya dapat dikerjakan <strong>satu kali</strong></span>.  
-                    Hasil pengerjaan akan terekam dan dikirimkan kepada admin {{ strtoupper($sekolah )}}.
-                    <span class="text-orange-600">
-                        Jika Anda ingin mengulang atau mengalami kendala, silakan hubungi admin.
-                    </span>
+                    Hasil pengerjaan akan terekam dan dikirimkan kepada admin {{ strtoupper($sekolah) }}.
+                    <span class="text-orange-600">Jika Anda ingin mengulang atau mengalami kendala, silakan hubungi admin.</span>
+                </p>
+            @elseif($sekolah === 'guest')
+                <p class="leading-relaxed mb-8 text-justify">
+                    Anda masuk sebagai <span class="font-bold text-orange-600">pengunjung guest</span>.  
+                    <span class="text-red-500 blink">Posttest ini hanya dapat dikerjakan <strong>satu kali</strong></span>.  
+                    Hasil pengerjaan akan terekam, namun tidak dikirimkan ke sekolah tertentu.  
+                    Jika Anda ingin mengulang atau mengalami kendala, silakan hubungi pihak 
+                    <a href="https://dinus.ac.id/" class="text-blue-500 font-semibold hover:text-blue-800">Universitas Dian Nuswantoro</a> 
+                    untuk informasi lebih lanjut.
                 </p>
             @else
                 <p class="leading-relaxed mb-8 text-justify">
-                    Anda masuk sebagai <span class="font-bold text-orange-600">pengunjung</span>. 
-                    <span class="text-red-500 blink">Posttest ini hanya dapat dikerjakan <strong>satu kali</strong></span>. 
-                    Jika Anda ingin mengulang atau mengalami kendala, silakan hubungi pihak VRaintomy 
+                    Anda masuk sebagai <span class="font-bold text-orange-600">pengunjung</span>.  
+                    <span class="text-red-500 blink">Posttest ini hanya dapat dikerjakan <strong>satu kali</strong></span>.  
+                    Jika Anda ingin mengulang atau mengalami kendala, silakan hubungi pihak 
                     <a href="https://dinus.ac.id/" class="text-blue-500 font-semibold hover:text-blue-800">Universitas Dian Nuswantoro</a> 
                     untuk informasi lebih lanjut.
                 </p>
